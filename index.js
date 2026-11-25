@@ -1,19 +1,19 @@
+const inputEl = document.getElementById("input-el")
 const btnEl = document.getElementById("btn-el")
-let inputEl = document.getElementById("input-el")
-let lengthEl = document.getElementById("length-el")
-let volumeEl = document.getElementById("volume-el")
-let massEl = document.getElementById("mass-el")
+let length = document.getElementById("length-el")
+let volume = document.getElementById("volume-el")
+let mass = document.getElementById("mass-el")
 
-const meterToFeet = 3.28084
-const literToGallon = 0.264172
-const kiloToPound = 2.20462
+const metersToFeet = 3.28084
+const feetToMeters = 0.3048
+const litersToGallons = 0.264172
+const gallonsToLiters = 3.785
+const kilosToPounds = 2.20462
+const poundsToKilos = 0.45359237
 
-
-
-btnEl.addEventListener("click", function() {
-    let baseValue = Number(inputEl.value)
-    
-    lengthEl.textContent = `${baseValue} Meters = ${(baseValue * meterToFeet).toFixed(3)} Feet | ${baseValue} Feet = ${(baseValue / meterToFeet).toFixed(3)} Meters`
-    volumeEl.textContent = `${baseValue} Liters = ${(baseValue * literToGallon).toFixed(3)} Gallons | ${baseValue} Gallons = ${(baseValue / literToGallon).toFixed(3)} Liters`
-    massEl.textContent = `${baseValue} Kilograms = ${(baseValue * kiloToPound).toFixed(3)} Pounds | ${baseValue} Pounds = ${(baseValue / kiloToPound).toFixed(3)} Kilograms`
+btnEl.addEventListener('click', function(){
+    const num = Number(inputEl.value)
+    length.textContent = `${num} Meters = ${(num * metersToFeet).toFixed(2)} Feet | ${num} Feet = ${(num * feetToMeters).toFixed(2)} Meters`
+    volume.textContent = `${num} Liters = ${(num * litersToGallons).toFixed(2)} Gallons | ${num} Gallons = ${(num * gallonsToLiters).toFixed(2)} Liters`
+    mass.textContent = `${num} Kilograms = ${(num * kilosToPounds).toFixed(2)} Pounds | ${num} Pounds = ${(num * poundsToKilos).toFixed(2)} Kilograms`
 })
